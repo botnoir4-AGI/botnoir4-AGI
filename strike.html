@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<body style="background:#000;color:#0f0;font-family:monospace;text-align:center;padding:50px;">
+    <h1 style="color:#f00;text-shadow: 0 0 10px #f00;">UMBRA REMOTE SNIPER v2</h1>
+    <div style="border:1px solid #0f0; padding:20px; display:inline-block;">
+        <p>MASUKKAN MINT ADDRESS:</p>
+        <input type="text" id="mint" value="J1tG8ow1Fv9Pgy1jzDxuS9zMcNTfcK7At6BfJ261r7f" style="width:400px;padding:10px;background:#111;color:#0f0;border:1px solid #0f0;"><br><br>
+        
+        <button onclick="execute()" style="padding:15px 30px;cursor:pointer;background:#0f0;color:#000;font-weight:bold;border:none;">1. GENERATE STRIKE LINK</button>
+        
+        <div id="result" style="margin-top:30px; display:none;">
+            <p style="color:#fff;">KLIK LINK DI BAWAH UNTUK EKSEKUSI DI JUPITER:</p>
+            <a id="jupLink" href="#" target="_blank" style="color:#0f0; font-size:1.2em; text-decoration:underline;">[ EXECUTING... ]</a>
+        </div>
+        
+        <div id="log" style="margin-top:20px;color:#888;">STATUS: WAITING FOR COMMAND...</div>
+    </div>
+
+    <script>
+    function execute() {
+        const mint = document.getElementById('mint').value.trim();
+        const log = document.getElementById('log');
+        const resDiv = document.getElementById('result');
+        const jupLink = document.getElementById('jupLink');
+
+        if(mint.length < 32) {
+            log.innerText = "ERROR: MINT ADDRESS TIDAK VALID!";
+            return;
+        }
+
+        log.innerText = "GENERATING JUPITER SMART LINK...";
+        
+        // Membuat Deep Link ke Jupiter UI
+        const finalUrl = `https://jup.ag/swap/SOL-${mint}`;
+        
+        // Tampilkan Link
+        jupLink.href = finalUrl;
+        jupLink.innerText = ">> CLICK HERE TO OPEN JUPITER SWAP <<";
+        resDiv.style.display = 'block';
+        log.innerText = "LINK GENERATED SUCCESSFULLY!";
+        
+        // Mencoba buka otomatis (mungkin diblokir pop-up blocker)
+        window.open(finalUrl, '_blank');
+    }
+    </script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+2026/04/13-13:31:28.521 3df8 Reusing MANIFEST C:\UMBRA_CORE\CHROME_SESSION\Default\Local Storage\leveldb/MANIFEST-000001
+2026/04/13-13:31:28.528 3df8 Recovering log #158
+2026/04/13-13:31:28.530 3df8 Reusing old log C:\UMBRA_CORE\CHROME_SESSION\Default\Local Storage\leveldb/000158.log 
+2026/04/13-13:59:31.346 1e08 Level-0 table #162: started
+2026/04/13-13:59:31.350 1e08 Level-0 table #162: 11771 bytes OK
+2026/04/13-13:59:31.352 1e08 Delete type=0 #158
+2026/04/13-13:59:31.353 1e08 Compacting 4@0 + 1@1 files
+2026/04/13-13:59:31.358 1e08 Generated table #163@0: 3 keys, 421 bytes
+2026/04/13-13:59:31.358 1e08 Compacted 4@0 + 1@1 files => 421 bytes
+2026/04/13-13:59:31.359 1e08 compacted to: files[ 0 1 1 0 0 0 0 ]
+2026/04/13-13:59:31.360 1e08 Delete type=2 #151
+2026/04/13-13:59:31.361 1e08 Delete type=2 #154
+2026/04/13-13:59:31.361 1e08 Delete type=2 #156
+2026/04/13-13:59:31.361 1e08 Delete type=2 #159
+2026/04/13-13:59:31.361 1e08 Delete type=2 #162

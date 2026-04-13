@@ -1,0 +1,1 @@
+. Gunakan memori sesi untuk menjaga konteks.

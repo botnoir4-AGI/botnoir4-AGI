@@ -1,9 +1,3 @@
-/**
- * Resonansi7 - Blackout Resilience Core (BRC)
- * Purpose: Ensuring persistent memory across system restarts.
- * Architect: Adiguna Sopyan, MPP
- */
-
 const fs = require('fs');
 const path = require('path');
 
@@ -21,7 +15,6 @@ class BlackoutResilience {
     save(data) {
         try {
             fs.writeFileSync(this.storagePath, JSON.stringify(data, null, 2));
-            // console.log("[BRC] Memory state synchronized to disk.");
         } catch (e) {
             console.error("[BRC] Sync Error:", e.message);
         }

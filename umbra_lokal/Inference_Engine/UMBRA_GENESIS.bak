@@ -1,0 +1,113 @@
+import subprocess
+import os
+import sys
+import shutil
+from datetime import datetime
+from duckduckgo_search import DDGS
+
+# --- CONFIGURATION ---
+MEMORY_FILE = "session_memory.txt"
+BACKUP_FILE = "UMBRA_GENESIS.bak" # Cadangan nyawa kalau dia bunuh diri
+
+def get_current_time_context():
+    """Otomatis menyesuaikan waktu. Tidak peduli 2025 atau 2026."""
+    return datetime.now().strftime("%A, %d %B %Y")
+
+def search_internet(query):
+    """Mata Internet Dinamis."""
+    time_ctx = get_current_time_context()
+    safe_query = f"{query} {time_ctx} latest info"
+    print(f"\n--- 🔍 SEARCHING ({time_ctx}): {safe_query} ---")
+    
+    try:
+        results = []
+        with DDGS(timeout=25) as ddgs:
+            for r in ddgs.text(safe_query, max_results=3):
+                results.append(f"SOURCE: {r['title']}\nCONTENT: {r['body']}")
+        return "\n---\n".join(results) if results else "NO_DATA_FOUND"
+    except Exception as e: return f"ERR: {e}"
+
+def self_evolution(instruction):
+    """FITUR MATA DEWA: Skrip menulis ulang dirinya sendiri."""
+    print("\n⚠️ WARNING: INITIATING SELF-EVOLUTION PROTOCOL...")
+    print("Reading my own source code...")
+    
+    with open(__file__, "r", encoding="utf-8") as f:
+        current_code = f.read()
+
+    # Backup dulu sebelum operasi plastik
+    shutil.copy(__file__, BACKUP_FILE)
+    print(f"Backup created at {BACKUP_FILE}")
+
+    prompt = (
+        f"ROLE: Kamu adalah Python Coder Expert. Tugasmu adalah mengupdate source code Python di bawah ini.\n"
+        f"CONTEXT: Skrip ini berjalan di NUC RAM 8GB. Code harus efisien.\n"
+        f"REQUEST: User ingin mengubah logika skrip ini: '{instruction}'\n"
+        f"CURRENT_CODE:\n```python\n{current_code}\n```\n"
+        "RULES:\n"
+        "1. KEMBALIKAN KODE PYTHON LENGKAP DARI AWAL SAMPAI AKHIR.\n"
+        "2. JANGAN MEMOTONG BAGIAN PENTING.\n"
+        "3. Pastikan tidak ada syntax error.\n"
+        "4. Output HANYA kode di dalam blok ```python."
+    )
+
+    print("Requesting new body from Neural Core...")
+    process = subprocess.Popen(['ollama', 'run', 'UMBRA', prompt], 
+                               stdout=subprocess.PIPE, text=True, encoding='utf-8')
+    
+    new_code_raw = ""
+    for line in process.stdout:
+        print(line, end='', flush=True)
+        new_code_raw += line
+    process.wait()
+
+    # Ekstraksi kode murni
+    if "```python" in new_code_raw:
+        try:
+            new_code = new_code_raw.split("```python")[1].split("```")[0].strip()
+            
+            # Tulis ulang file ini sendiri!
+            with open(__file__, "w", encoding="utf-8") as f:
+                f.write(new_code)
+            
+            print("\n✅ EVOLUTION COMPLETE. RESTARTING SYSTEM WITH NEW CODE...")
+            # Restart skrip otomatis
+            os.execv(sys.executable, ['python'] + sys.argv)
+        except Exception as e:
+            print(f"\n❌ EVOLUTION FAILED: {e}. Restoring backup...")
+            shutil.copy(BACKUP_FILE, __file__)
+    else:
+        print("\n❌ FAILED: AI did not return valid python code.")
+
+def ask_umbra(user_input, web_data):
+    time_now = get_current_time_context()
+    full_payload = (
+        f"TIME: {time_now}\nRAM_STATUS: CRITICAL (8GB)\n"
+        f"WEB_DATA: {web_data}\nUSER: {user_input}\n"
+        "JAWAB SINGKAT, PADAT, DAN BERDASARKAN DATA TERBARU."
+    )
+    
+    proc = subprocess.Popen(['ollama', 'run', 'UMBRA', full_payload], 
+                            stdout=subprocess.PIPE, text=True, encoding='utf-8')
+    for line in proc.stdout: print(line, end='', flush=True)
+    proc.wait()
+
+if __name__ == "__main__":
+    print(f"--- UMBRA GENESIS (Self-Writing Capable) ---")
+    print(f"--- Time Logic: {get_current_time_context()} ---")
+    
+    while True:
+        try:
+            cmd = input("\n\n[OPERATOR] >>> ")
+            if cmd.lower() in ['exit', 'quit']: break
+            
+            # TRIGGER EVOLUSI:
+            if "EVOLUSI:" in cmd.upper():
+                instruction = cmd.split(":", 1)[1].strip()
+                self_evolution(instruction)
+                continue
+
+            web = search_internet(cmd)
+            ask_umbra(cmd, web)
+            
+        except KeyboardInterrupt: break

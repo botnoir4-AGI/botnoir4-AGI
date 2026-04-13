@@ -1,0 +1,41 @@
+2026/04/02-15:12:54.965 aec Creating DB c:\UMBRA_CORE\API\.wwebjs_auth\session\Default\IndexedDB\https_web.whatsapp.com_0.indexeddb.leveldb since it was missing.
+2026/04/02-15:12:54.979 aec Reusing MANIFEST c:\UMBRA_CORE\API\.wwebjs_auth\session\Default\IndexedDB\https_web.whatsapp.com_0.indexeddb.leveldb/MANIFEST-000001
+2026/04/02-15:13:54.018 aec Level-0 table #5: started
+2026/04/02-15:13:54.045 aec Level-0 table #5: 1032667 bytes OK
+2026/04/02-15:13:54.047 aec Delete type=0 #3
+2026/04/02-15:13:57.335 aec Level-0 table #7: started
+2026/04/02-15:13:57.355 aec Level-0 table #7: 1055318 bytes OK
+2026/04/02-15:13:57.356 aec Delete type=0 #4
+2026/04/02-15:13:57.362 aec Compacting 1@1 + 1@2 files
+2026/04/02-15:13:57.410 aec Generated table #8@1: 27662 keys, 988213 bytes
+2026/04/02-15:13:57.411 aec Compacted 1@1 + 1@2 files => 988213 bytes
+2026/04/02-15:13:57.412 aec compacted to: files[ 0 0 1 0 0 0 0 ]
+2026/04/02-15:14:04.146 aec Level-0 table #10: started
+2026/04/02-15:14:04.167 aec Level-0 table #10: 1066357 bytes OK
+2026/04/02-15:14:04.169 aec Delete type=2 #5
+2026/04/02-15:14:04.169 aec Delete type=0 #6
+2026/04/02-15:14:04.169 aec Delete type=2 #7
+2026/04/02-15:14:04.186 aec Compacting 1@1 + 1@2 files
+2026/04/02-15:14:04.224 aec Generated table #11@1: 33849 keys, 1518928 bytes
+2026/04/02-15:14:04.224 aec Compacted 1@1 + 1@2 files => 1518928 bytes
+2026/04/02-15:14:04.225 aec compacted to: files[ 0 0 1 0 0 0 0 ]
+2026/04/02-15:14:04.226 aec Delete type=2 #8
+2026/04/02-15:14:04.226 aec Delete type=2 #10
+2026/04/02-15:14:31.169 1570 Level-0 table #13: started
+2026/04/02-15:14:31.188 1570 Level-0 table #13: 1043145 bytes OK
+2026/04/02-15:14:31.189 1570 Delete type=0 #9
+2026/04/02-15:14:31.456 aec Compacting 1@1 + 1@2 files
+2026/04/02-15:14:31.546 aec Generated table #14@1: 49237 keys, 1914931 bytes
+2026/04/02-15:14:31.546 aec Compacted 1@1 + 1@2 files => 1914931 bytes
+2026/04/02-15:14:31.547 aec compacted to: files[ 0 0 1 0 0 0 0 ]
+2026/04/02-15:14:31.547 aec Delete type=2 #11
+2026/04/02-15:14:31.547 aec Delete type=2 #13
+2026/04/02-15:15:12.804 1570 Level-0 table #16: started
+2026/04/02-15:15:12.829 1570 Level-0 table #16: 1114267 bytes OK
+2026/04/02-15:15:12.830 1570 Delete type=0 #12
+2026/04/02-15:15:13.065 aec Compacting 1@1 + 1@2 files
+2026/04/02-15:15:13.124 aec Generated table #17@1: 53004 keys, 2090990 bytes
+2026/04/02-15:15:13.124 aec Compacted 1@1 + 1@2 files => 2090990 bytes
+2026/04/02-15:15:13.126 aec compacted to: files[ 0 0 1 0 0 0 0 ]
+2026/04/02-15:15:13.126 aec Delete type=2 #14
+2026/04/02-15:15:13.127 aec Delete type=2 #16
