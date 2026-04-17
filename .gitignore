@@ -1,17 +1,4 @@
-MODELS/ 
-node_modules/ 
-.devops/ 
-*.log 
-.env 
-Docker/ 
-TRAINING/ 
-VAULT/ 
-*.env 
-*.json 
-*.txt 
-# Tools & External Binaries
-SEED/
-*.zip
-*.exe
-*.msi
-nmap/
+.wwebjs_auth/
+__pycache__/
+*.log
+node_modules/
