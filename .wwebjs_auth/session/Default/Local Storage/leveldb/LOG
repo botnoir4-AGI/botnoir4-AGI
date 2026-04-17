@@ -1,5 +1,0 @@
-2026/04/13-08:03:24.777 db4 Creating DB c:\UMBRA_CORE\.wwebjs_auth\session\Default\Local Storage\leveldb since it was missing.
-2026/04/13-08:03:24.787 db4 Reusing MANIFEST c:\UMBRA_CORE\.wwebjs_auth\session\Default\Local Storage\leveldb/MANIFEST-000001
-2026/04/13-12:29:21.976 2b0c Level-0 table #5: started
-2026/04/13-12:29:22.134 2b0c Level-0 table #5: 18652 bytes OK
-2026/04/13-12:29:22.227 2b0c Delete type=0 #3

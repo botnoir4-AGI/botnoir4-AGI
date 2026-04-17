@@ -1,1 +1,0 @@
-print('X-OSINT: Monitoring market sentiment...')
